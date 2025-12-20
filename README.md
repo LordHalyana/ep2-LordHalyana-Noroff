@@ -1,18 +1,277 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/VZZzD4AS)
 
 ![](http://images.restapi.co.za/pvt/Noroff-64.png)
+
 # Noroff
+
 # Back-end Development Year 2
-### Exam Project 2
 
-This repository does not have any startup code. Use the 2 folders
-- Backend
-- Frontend
+# Exam Project 2 - Clinic Appointment Booking System
 
-for your respective applications.
+A full-stack web application for managing medical clinic appointments, built with ASP.NET Core 9.0 (Backend) and Next.js 16 (Frontend).
 
+## 📋 Project Overview
 
-Instruction for the course assignment is in the LMS (Moodle) system of Noroff.
+This application enables patients to book medical appointments with doctors across multiple clinic locations. The system includes real-time search, conflict detection, and comprehensive CRUD operations for all entities.
+
+**Key Features:**
+
+- 🔍 Real-time doctor search with debouncing
+- 📅 Appointment booking with time conflict prevention
+- 🏥 Multi-clinic and multi-speciality support
+- 📱 Responsive design with Tailwind CSS
+- 🌓 Dark theme UI
+- ✅ Comprehensive validation and error handling
+
+---
+
+## 🖥️ Backend (ASP.NET Core)
+
+**Technology Stack:** ASP.NET Core 9.0, Entity Framework Core, MySQL
+
+**Description:** REST API with Swagger documentation, built using Code-First approach with EF Core migrations. Includes appointment conflict detection, duplicate email validation, and dependency checking.
+
+**Features:**
+
+- 6 REST API controllers (Appointments, Doctors, Patients, Clinics, Categories, Specialities)
+- Business logic layer with appointment conflict detection
+- Code-First database migrations with seed data
+- 19 automated tests (xUnit + InMemory database)
+- Swagger documentation at `/doc`
+
+**Prerequisites:**
+
+- .NET 9.0 SDK
+- MySQL Server
+- Visual Studio 2022, Rider, or VS Code
+
+**Quick Start:**
+
+```bash
+# From repository root
+cd Backend/ClinicAPI
+
+# Update connection string in appsettings.json
+# Then run:
+dotnet run
+
+# Access Swagger: http://localhost:5049/doc
+```
+
+📖 **[Full Backend Documentation](Backend/Readme.md)**
+
+---
+
+## 🌐 Frontend (Next.js)
+
+**Technology Stack:** Next.js 16, React 19, TypeScript 5, Tailwind CSS 4
+
+**Description:** Server-side rendered React application with real-time search, form validation, and responsive UI. Uses API proxy for CORS handling and debounced search for optimal performance.
+
+**Features:**
+
+- Home page with quick navigation
+- Real-time doctor search (500ms debounce, 2-char minimum)
+- Multi-step appointment booking form
+- 14 reusable components (feature, UI, layout)
+- Custom hooks for API data fetching
+- Centralized error handling and validation
+
+**Prerequisites:**
+
+- Node.js 18+ installed
+- npm, yarn, pnpm, or bun package manager
+- Backend API running (default: http://localhost:5049)
+
+**Quick Start:**
+
+```bash
+# From repository root
+cd frontend
+
+# Install dependencies
+npm install
+
+# Create .env.local with:
+# NEXT_PUBLIC_API_BASE_URL=http://localhost:5049
+
+# Start development server
+npm run dev
+
+# Open browser: http://localhost:3000
+```
+
+📖 **[Full Frontend Documentation](frontend/README.md)**
+
+---
+
+## 🚀 Running Both Applications
+
+### Option 1: Manual Start
+
+**Terminal 1 (Backend):**
+
+```bash
+cd Backend/ClinicAPI
+dotnet run
+```
+
+**Terminal 2 (Frontend):**
+
+```bash
+cd frontend
+npm run dev
+```
+
+### Option 2: From Solution (Backend Only)
+
+```bash
+# From repository root
+start jan25ft-ep2-LordHalyana.sln
+# Then press F5 in Visual Studio
+```
+
+Then start frontend separately in Terminal 2.
+
+**Access Points:**
+
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5049
+- Swagger Docs: http://localhost:5049/doc
+
+---
+
+## 📡 ENDPOINTS
+
+<details>
+<summary><b>Backend API Endpoints</b></summary>
+
+### Appointments
+
+- `GET` `/api/Appointments` - Get all appointments
+- `GET` `/api/Appointments/{id}` - Get appointment by ID
+- `POST` `/api/Appointments` - Create appointment
+- `PUT` `/api/Appointments/{id}` - Update appointment
+- `DELETE` `/api/Appointments/{id}` - Delete appointment
+- `GET` `/api/Appointments/unavailable-slots?doctorId={id}&date={date}` - Get unavailable slots
+
+### Doctors
+
+- `GET` `/api/Doctors` - Get all doctors
+- `GET` `/api/Doctors/{id}` - Get doctor by ID
+- `GET` `/api/Doctors/search?name={name}` - Search doctors
+- `POST` `/api/Doctors` - Create doctor
+- `PUT` `/api/Doctors/{id}` - Update doctor
+- `DELETE` `/api/Doctors/{id}` - Delete doctor
+
+### Patients
+
+- `GET` `/api/Patients` - Get all patients
+- `GET` `/api/Patients/{id}` - Get patient by ID
+- `GET` `/api/Patients/lookup?firstName={fn}&lastName={ln}&dateOfBirth={dob}` - Lookup patient
+- `POST` `/api/Patients` - Create patient
+- `PUT` `/api/Patients/{id}` - Update patient
+- `DELETE` `/api/Patients/{id}` - Delete patient
+
+### Clinics
+
+- `GET` `/api/Clinics` - Get all clinics
+- `GET` `/api/Clinics/{id}` - Get clinic by ID
+- `POST` `/api/Clinics` - Create clinic
+- `PUT` `/api/Clinics/{id}` - Update clinic
+- `DELETE` `/api/Clinics/{id}` - Delete clinic
+
+### Categories
+
+- `GET` `/api/Categories` - Get all categories
+- `GET` `/api/Categories/{id}` - Get category by ID
+- `POST` `/api/Categories` - Create category
+- `PUT` `/api/Categories/{id}` - Update category
+- `DELETE` `/api/Categories/{id}` - Delete category
+
+### Specialities
+
+- `GET` `/api/Specialities` - Get all specialities
+- `GET` `/api/Specialities/{id}` - Get speciality by ID
+- `POST` `/api/Specialities` - Create speciality
+- `PUT` `/api/Specialities/{id}` - Update speciality
+- `DELETE` `/api/Specialities/{id}` - Delete speciality
+
+**📖 [Full API Documentation with Request/Response Examples](Backend/Readme.md#endpoints)**
+
+</details>
+
+<details>
+<summary><b>Frontend Pages</b></summary>
+
+### Application Routes
+
+- `GET` `/` - Home page with navigation
+- `GET` `/search` - Doctor search page (real-time search)
+- `GET` `/book/[id]` - Appointment booking form
+
+**📖 [Full Frontend Documentation](frontend/README.md)**
+
+</details>
+
+---
+
+## 📚 REFERENCES
+
+<details>
+<summary><b>Backend References</b></summary>
+
+### Learning Resources
+
+- **Microsoft ASP.NET Core Documentation**: https://learn.microsoft.com/en-us/aspnet/core/
+- **Entity Framework Core Documentation**: https://learn.microsoft.com/en-us/ef/core/
+- **Microsoft C# Documentation**: https://learn.microsoft.com/en-us/dotnet/csharp/
+
+### Third-Party Libraries
+
+- `Microsoft.EntityFrameworkCore` (9.0.0)
+- `Pomelo.EntityFrameworkCore.MySql` (9.0.0)
+- `Swashbuckle.AspNetCore` (7.2.0) - Swagger/OpenAPI
+
+### Code Assistance
+
+- **GitHub Copilot** - Used for code completion, refactoring, and documentation (54 files)
+
+**📖 [Full Backend References](Backend/Readme.md#references)**
+
+</details>
+
+<details>
+<summary><b>Frontend References</b></summary>
+
+### Learning Resources
+
+- **Next.js Documentation**: https://nextjs.org/docs
+- **React Documentation**: https://react.dev
+- **TypeScript Documentation**: https://www.typescriptlang.org/docs
+- **Tailwind CSS Documentation**: https://tailwindcss.com/docs
+
+### Third-Party Libraries
+
+- `next` (16.0.5) - React framework
+- `react` (19.2.0) - UI library
+- `axios` (1.7.9) - HTTP client
+- `lucide-react` (0.468.0) - Icons
+- `tailwindcss` (4.0.0) - Styling
+
+### Code Assistance
+
+- **GitHub Copilot** - Used for component creation, validation logic, and documentation (31 files)
+
+**📖 [Full Frontend References](frontend/README.md#references)**
+
+</details>
+
+---
+
+## ℹ️ Course Information
+
+Instruction for the course assignment is in the LMS (Moodle) system of Noroff.  
 [https://lms.noroff.no](https://lms.noroff.no)
 
 ![](http://images.restapi.co.za/pvt/ca_important.png)
@@ -25,6 +284,10 @@ If you need help with any instructions for the course assignment, contact your t
 
 **REMEMBER** Your Moodle LMS submission must have your repository link **AND** your Github username in the text file.
 
-### ENDPOINTS
+---
 
-### REFERENCES
+## 🎓 Acknowledgments
+
+This project was completed as **individual work** for Noroff EP2.
+
+No code was directly copied from other students or external sources beyond what is documented in the references sections.
