@@ -70,10 +70,10 @@ dotnet run
 
 **Features:**
 
-- Home page with quick navigation
+- Home page with appointment booking form
 - Real-time doctor search (500ms debounce, 2-char minimum)
-- Multi-step appointment booking form
-- 14 reusable components (feature, UI, layout)
+- Multi-step appointment booking with validation
+- 12 reusable components (4 feature, 6 UI, 2 layout)
 - Custom hooks for API data fetching
 - Centralized error handling and validation
 
@@ -206,9 +206,8 @@ Then start frontend separately in Terminal 2.
 
 ### Application Routes
 
-- `GET` `/` - Home page with navigation
+- `GET` `/` - Home page (appointment booking form)
 - `GET` `/search` - Doctor search page (real-time search)
-- `GET` `/book/[id]` - Appointment booking form
 
 **📖 [Full Frontend Documentation](frontend/README.md)**
 
@@ -253,11 +252,9 @@ Then start frontend separately in Terminal 2.
 
 ### Third-Party Libraries
 
-- `next` (16.0.5) - React framework
+- `next` (16.0.5) - React framework with App Router
 - `react` (19.2.0) - UI library
-- `axios` (1.7.9) - HTTP client
-- `lucide-react` (0.468.0) - Icons
-- `tailwindcss` (4.0.0) - Styling
+- `tailwindcss` (^4) - Utility-first CSS framework
 
 ### Code Assistance
 
