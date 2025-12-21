@@ -49,15 +49,6 @@ cp .env.example .env.local
 NEXT_PUBLIC_API_BASE_URL=http://localhost:5049
 ```
 
-**For cross-device/network access:**
-Replace `localhost` with your machine's IP address (e.g., `192.168.1.2`):
-
-```env
-NEXT_PUBLIC_API_BASE_URL=http://192.168.1.2:5049
-```
-
-Also update `next.config.ts` to use the same IP in the rewrites destination.
-
 ### Running the Application
 
 1. Install dependencies:
