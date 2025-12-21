@@ -217,6 +217,40 @@ Then start frontend separately in Terminal 2.
 
 ## 📚 REFERENCES
 
+### Code Assistance
+
+**GitHub Copilot** was used throughout both backend and frontend development for:
+
+- Code completion, refactoring, and documentation (85 files total: 54 backend, 31 frontend)
+- In-depth code analysis and quality reviews
+
+**Common Copilot Analysis Prompt:**
+
+The following prompt was used extensively for in-depth code analysis across the project:
+
+> In the docs folder, update in-depth analysis files (a total of 7 different .md files).  
+> Let's identify:
+>
+> - Duplicated code
+> - Bad practices
+> - Design flaws
+> - What we should make into components
+> - Suggestions for styling/theming consistency
+> - Deprecated/unused code
+> - Overengineering
+>
+> **Key Principles Applied:**
+>
+> 1. YAGNI - You Aren't Gonna Need It
+> 2. KISS - Keep It Simple, Stupid
+> 3. Assignment Focus - Meet requirements, don't go overboard
+> 4. Professional Quality - High standards without over-engineering
+> 5. Maintainability - Simple code is maintainable code
+
+This prompt helped ensure code quality while avoiding overengineering.
+
+---
+
 <details>
 <summary><b>Backend References</b></summary>
 
@@ -231,10 +265,6 @@ Then start frontend separately in Terminal 2.
 - `Microsoft.EntityFrameworkCore` (9.0.0)
 - `Pomelo.EntityFrameworkCore.MySql` (9.0.0)
 - `Swashbuckle.AspNetCore` (7.2.0) - Swagger/OpenAPI
-
-### Code Assistance
-
-- **GitHub Copilot** - Used for code completion, refactoring, and documentation (54 files)
 
 **📖 [Full Backend References](Backend/Readme.md#references)**
 
@@ -255,10 +285,6 @@ Then start frontend separately in Terminal 2.
 - `next` (16.0.5) - React framework with App Router
 - `react` (19.2.0) - UI library
 - `tailwindcss` (^4) - Utility-first CSS framework
-
-### Code Assistance
-
-- **GitHub Copilot** - Used for component creation, validation logic, and documentation (31 files)
 
 **📖 [Full Frontend References](frontend/README.md#references)**
 

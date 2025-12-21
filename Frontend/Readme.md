@@ -672,6 +672,32 @@ npm run lint     # Run ESLint
   - Refactoring assistance
   - Documentation generation
   - Debugging
+  - In-depth code analysis and quality reviews
+
+**Common Copilot Analysis Prompt:**
+
+The following prompt was used extensively for in-depth code analysis:
+
+> In the docs folder, update in-depth analysis files (a total of 7 different .md files).  
+> Let's identify:
+>
+> - Duplicated code
+> - Bad practices
+> - Design flaws
+> - What we should make into components
+> - Suggestions for styling/theming consistency
+> - Deprecated/unused code
+> - Overengineering
+>
+> **Key Principles Applied:**
+>
+> 1. YAGNI - You Aren't Gonna Need It
+> 2. KISS - Keep It Simple, Stupid
+> 3. Assignment Focus - Meet requirements, don't go overboard
+> 4. Professional Quality - High standards without over-engineering
+> 5. Maintainability - Simple code is maintainable code
+
+This prompt helped identify areas for improvement while maintaining focus on assignment requirements and avoiding unnecessary complexity.
 
 <details>
 <summary><b>Files analyzed and improved with GitHub Copilot</b></summary>
