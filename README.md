@@ -209,7 +209,7 @@ Then start frontend separately in Terminal 2.
 - `GET` `/` - Home page (appointment booking form)
 - `GET` `/search` - Doctor search page (real-time search)
 
-**📖 [Full Frontend Documentation](Frontend/README.md)**
+**📖 [Full Frontend Documentation](Frontend/Readme.md)**
 
 </details>
 
@@ -286,7 +286,7 @@ This prompt helped ensure code quality while avoiding overengineering.
 - `react` (19.2.0) - UI library
 - `tailwindcss` (^4) - Utility-first CSS framework
 
-**📖 [Full Frontend References](Frontend/README.md#references)**
+**📖 [Full Frontend References](Frontend/Readme.md#references)**
 
 </details>
 

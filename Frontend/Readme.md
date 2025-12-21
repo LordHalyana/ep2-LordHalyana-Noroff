@@ -22,14 +22,14 @@ This is the frontend web application for the Clinic Appointment Booking System, 
 
 ```bash
 # From repository root
-cd frontend
+cd Frontend/ClinicApp
 code .
 ```
 
 **Option 2: Direct Navigation**
 
 ```bash
-cd jan25ft-ep2-LordHalyana/frontend
+cd jan25ft-ep2-LordHalyana/Frontend/ClinicApp
 npm install
 ```
 
@@ -498,56 +498,57 @@ Handles Axios errors, API error responses, and unknown errors.
 ## 📋 PROJECT STRUCTURE
 
 ```
-frontend/
-├── app/                          # Next.js App Router
-│   ├── globals.css              # Global styles + dark theme
-│   ├── layout.tsx               # Root layout with Header/Footer
-│   ├── page.tsx                 # Home page (booking)
-│   └── search/
-│       └── page.tsx             # Doctor search page
-│
-├── components/
-│   ├── booking/                 # Feature components (4 files)
-│   │   ├── AppointmentForm.tsx
-│   │   ├── DateTimePicker.tsx
-│   │   ├── DurationSelector.tsx
-│   │   └── PatientInfoFields.tsx
-│   ├── layout/                  # Layout components (2 files)
-│   │   ├── Header.tsx
-│   │   └── Footer.tsx
-│   └── ui/                      # Reusable UI components (6 files)
-│       ├── Card.tsx
-│       ├── ErrorText.tsx
-│       ├── FormSelect.tsx
-│       ├── LoadingSpinner.tsx
-│       ├── PageHeader.tsx
-│       └── Toast.tsx
-│
-├── lib/
-│   ├── api/                     # API client functions (5 files)
-│   │   ├── appointments.ts
-│   │   ├── categories.ts
-│   │   ├── clinics.ts
-│   │   ├── doctors.ts
-│   │   └── patients.ts
-│   ├── hooks/                   # Custom React hooks (1 file)
-│   │   └── useApi.ts
-│   ├── utils/                   # Utility functions (3 files)
-│   │   ├── errors.ts
-│   │   ├── formStyles.ts
-│   │   └── validation.ts
-│   ├── constants/               # App constants (1 file)
-│   │   └── app.ts
-│   ├── api.ts                   # Base API client (Axios setup)
-│   └── types.ts                 # TypeScript interfaces (7 types)
-│
-├── public/                      # Static assets
-├── .env.local                   # Environment variables (not committed)
-├── .env.example                 # Environment template
-├── next.config.ts               # Next.js configuration
-├── tailwind.config.ts           # Tailwind CSS configuration
-├── tsconfig.json                # TypeScript configuration
-└── package.json                 # Dependencies and scripts
+Frontend/
+└── ClinicApp/                   # Next.js application
+    ├── app/                     # Next.js App Router
+    │   ├── globals.css          # Global styles + dark theme
+    │   ├── layout.tsx           # Root layout with Header/Footer
+    │   ├── page.tsx             # Home page (booking)
+    │   └── search/
+    │       └── page.tsx         # Doctor search page
+    │
+    ├── components/
+    │   ├── booking/             # Feature components (4 files)
+    │   │   ├── AppointmentForm.tsx
+    │   │   ├── DateTimePicker.tsx
+    │   │   ├── DurationSelector.tsx
+    │   │   └── PatientInfoFields.tsx
+    │   ├── layout/              # Layout components (2 files)
+    │   │   ├── Header.tsx
+    │   │   └── Footer.tsx
+    │   └── ui/                  # Reusable UI components (6 files)
+    │       ├── Card.tsx
+    │       ├── ErrorText.tsx
+    │       ├── FormSelect.tsx
+    │       ├── LoadingSpinner.tsx
+    │       ├── PageHeader.tsx
+    │       └── Toast.tsx
+    │
+    ├── lib/
+    │   ├── api/                 # API client functions (5 files)
+    │   │   ├── appointments.ts
+    │   │   ├── categories.ts
+    │   │   ├── clinics.ts
+    │   │   ├── doctors.ts
+    │   │   └── patients.ts
+    │   ├── hooks/               # Custom React hooks (1 file)
+    │   │   └── useApi.ts
+    │   ├── utils/               # Utility functions (3 files)
+    │   │   ├── errors.ts
+    │   │   ├── formStyles.ts
+    │   │   └── validation.ts
+    │   ├── constants/           # App constants (1 file)
+    │   │   └── app.ts
+    │   ├── api.ts               # Base API client (Axios setup)
+    │   └── types.ts             # TypeScript interfaces (7 types)
+    │
+    ├── public/                  # Static assets
+    ├── .env.local               # Environment variables (not committed)
+    ├── .env.example             # Environment template
+    ├── next.config.ts           # Next.js configuration
+    ├── tailwind.config.ts       # Tailwind CSS configuration
+    ├── tsconfig.json            # TypeScript configuration
+    └── package.json             # Dependencies and scripts
 ```
 
 **Total Files:**
