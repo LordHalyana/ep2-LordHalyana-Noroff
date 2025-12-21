@@ -87,7 +87,7 @@ dotnet run
 
 ```bash
 # From repository root
-cd frontend
+cd Frontend/ClinicApp
 
 # Install dependencies
 npm install
@@ -101,7 +101,7 @@ npm run dev
 # Open browser: http://localhost:3000
 ```
 
-📖 **[Full Frontend Documentation](frontend/README.md)**
+📖 **[Full Frontend Documentation](Frontend/Readme.md)**
 
 ---
 
@@ -119,7 +119,7 @@ dotnet run
 **Terminal 2 (Frontend):**
 
 ```bash
-cd frontend
+cd Frontend/ClinicApp
 npm run dev
 ```
 
@@ -209,7 +209,7 @@ Then start frontend separately in Terminal 2.
 - `GET` `/` - Home page (appointment booking form)
 - `GET` `/search` - Doctor search page (real-time search)
 
-**📖 [Full Frontend Documentation](frontend/README.md)**
+**📖 [Full Frontend Documentation](Frontend/README.md)**
 
 </details>
 
@@ -286,7 +286,7 @@ This prompt helped ensure code quality while avoiding overengineering.
 - `react` (19.2.0) - UI library
 - `tailwindcss` (^4) - Utility-first CSS framework
 
-**📖 [Full Frontend References](frontend/README.md#references)**
+**📖 [Full Frontend References](Frontend/README.md#references)**
 
 </details>
 

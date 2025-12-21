@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://192.168.1.2:5049/api/:path*',
+        destination: 'http://localhost:5049/api/:path*',
       },
     ];
   },
