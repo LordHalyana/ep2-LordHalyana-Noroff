@@ -93,7 +93,7 @@ cd Frontend/ClinicApp
 npm install
 
 # Create .env.local with:
-# NEXT_PUBLIC_API_BASE_URL=http://localhost:5049
+# NEXT_PUBLIC_API_BASE_URL=http://localhost:5049/api
 
 # Start development server
 npm run dev
