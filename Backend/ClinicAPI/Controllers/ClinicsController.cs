@@ -54,6 +54,8 @@ public class ClinicsController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [ProducesResponseType(typeof(ClinicResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> PutClinic(int id, CreateClinicDto dto)
     {
         var clinic = await _context.Clinics.FindAsync(id);
@@ -81,6 +83,9 @@ public class ClinicsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(typeof(SuccessResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> DeleteClinic(int id)
     {
         var clinic = await _context.Clinics.FindAsync(id);

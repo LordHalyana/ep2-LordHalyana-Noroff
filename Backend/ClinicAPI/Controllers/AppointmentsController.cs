@@ -72,6 +72,9 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [ProducesResponseType(typeof(AppointmentResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> PutAppointment(int id, UpdateAppointmentDto dto)
     {
         var appointment = await _context.Appointments.FindAsync(id);
@@ -179,6 +182,8 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(typeof(SuccessResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteAppointment(int id)
     {
         var appointment = await _context.Appointments.FindAsync(id);

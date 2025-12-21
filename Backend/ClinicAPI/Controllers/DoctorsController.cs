@@ -102,6 +102,9 @@ public class DoctorsController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [ProducesResponseType(typeof(DoctorResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> PutDoctor(int id, UpdateDoctorDto dto)
     {
         var doctor = await _context.Doctors.FindAsync(id);
@@ -148,6 +151,9 @@ public class DoctorsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(typeof(SuccessResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> DeleteDoctor(int id)
     {
         var doctor = await _context.Doctors.FindAsync(id);

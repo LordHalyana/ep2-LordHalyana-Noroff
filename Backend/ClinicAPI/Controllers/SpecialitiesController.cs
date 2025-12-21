@@ -59,6 +59,9 @@ public class SpecialitiesController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [ProducesResponseType(typeof(SpecialityResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> PutSpeciality(int id, CreateSpecialityDto dto)
     {
         var speciality = await _context.Specialities.FindAsync(id);
@@ -91,6 +94,9 @@ public class SpecialitiesController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(typeof(SuccessResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> DeleteSpeciality(int id)
     {
         var speciality = await _context.Specialities.FindAsync(id);
